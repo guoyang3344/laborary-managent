@@ -210,14 +210,14 @@ import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useUserStore } from '@/store/user'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import dayjs from 'dayjs'
+import { getLaboratoryList } from '@/api/laboratory'
 import {
-  getLaboratoryList,
   getReservationsByLabAndDate,
   getAvailableTimeSlots,
   checkConflict,
   addReservation,
   cancelReservation
-} from '@/api/laboratory'
+} from '@/api/reservation'
 
 const userStore = useUserStore()
 
