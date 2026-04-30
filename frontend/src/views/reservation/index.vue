@@ -152,7 +152,7 @@
           <el-time-select v-model="form.timeSlotStart" placeholder="开始时间" style="width: 150px" />
           <span style="margin: 0 10px">-</span>
           <el-time-select v-model="form.timeSlotEnd" placeholder="结束时间" style="width: 150px" />
-          <el-button type="primary" size="small" @click="checkConflict">检查冲突</el-button>
+          <el-button type="primary" size="small" @click="handleCheckConflict">检查冲突</el-button>
         </el-form-item>
         <el-form-item v-if="conflictResult">
           <el-alert
@@ -441,7 +441,7 @@ const handleCancel = (row) => {
   }).catch(() => {})
 }
 
-const checkConflict = async () => {
+const handleCheckConflict = async () => {
   if (!form.laboratoryId || !form.reservationDate || !form.timeSlotStart || !form.timeSlotEnd) {
     ElMessage.warning('请先选择实验室、日期和时间段')
     return
